@@ -1,0 +1,88 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard – Admin{% endblock %}
+{% block page_title %}📊 Dashboard{% endblock %}
+{% block content %}
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+  <div class="stat-card blue"><div class="stat-icon">📋</div><div><div class="stat-val">{{ total_orders }}</div><div class="stat-label">Total Orders</div></div></div>
+  <div class="stat-card orange"><div class="stat-icon">⏳</div><div><div class="stat-val">{{ pending_orders }}</div><div class="stat-label">Pending Orders</div></div></div>
+  <div class="stat-card green"><div class="stat-icon">💰</div><div><div class="stat-val">₹{{ "%.0f"|format(total_revenue) }}</div><div class="stat-label">Total Revenue</div></div></div>
+  <div class="stat-card purple"><div class="stat-icon">🍽️</div><div><div class="stat-val">{{ total_items }}</div><div class="stat-label">Menu Items</div></div></div>
+</div>
+
+<div class="dashboard-grid">
+  <!-- Recent Orders -->
+  <div class="admin-card">
+    <div class="card-header"><h3>Recent Orders</h3><a href="{{ url_for('admin_orders') }}" class="view-all">View All →</a></div>
+    <table class="admin-table">
+      <thead><tr><th>#</th><th>Customer</th><th>Type</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for order in recent_orders %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td>{{ order.customer_name }}</td>
+          <td>{{ order.order_type.replace('_',' ').title() }}</td>
+          <td>₹{{ order.total_amount|int }}</td>
+          <td><span class="status-badge status-{{ order.status }}">{{ order.status.title() }}</span></td>
+          <td>
+            <select class="status-select" onchange="updateStatus({{ order.id }}, this.value)">
+              <option value="pending" {% if order.status=='pending' %}selected{% endif %}>Pending</option>
+              <option value="preparing" {% if order.status=='preparing' %}selected{% endif %}>Preparing</option>
+              <option value="ready" {% if order.status=='ready' %}selected{% endif %}>Ready</option>
+              <option value="delivered" {% if order.status=='delivered' %}selected{% endif %}>Delivered</option>
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Sales Chart -->
+  <div class="admin-card">
+    <div class="card-header"><h3>Sales by Category</h3></div>
+    <canvas id="salesChart" height="220"></canvas>
+  </div>
+</div>
+
+<!-- Live Order Alert -->
+<div class="live-alert" id="liveAlert" style="display:none">
+  🔔 <strong id="liveAlertText">New order received!</strong>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<script>
+const categoryData = {{ category_sales|safe }};
+const labels = Object.keys(categoryData);
+const data = Object.values(categoryData);
+const colors = ['#c8853a','#4caf50','#2196f3','#ff5722','#9c27b0','#00bcd4'];
+
+new Chart(document.getElementById('salesChart'), {
+  type: 'doughnut',
+  data: {
+    labels, datasets: [{
+      data, backgroundColor: colors.slice(0, labels.length),
+      borderWidth: 2, borderColor: '#fff'
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+});
+
+// Live order check
+let prevCount = {{ pending_orders }};
+setInterval(() => {
+  fetch('/api/orders/live').then(r => r.json()).then(orders => {
+    if (orders.length > prevCount) {
+      const alert = document.getElementById('liveAlert');
+      document.getElementById('liveAlertText').textContent = `New order #${orders[0].id} from ${orders[0].customer}!`;
+      alert.style.display = 'block';
+      setTimeout(() => alert.style.display = 'none', 5000);
+    }
+    prevCount = orders.length;
+  });
+}, 10000);
+</script>
+{% endblock %}

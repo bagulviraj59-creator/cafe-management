@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% block title %}Orders – Admin{% endblock %}
+{% block page_title %}📋 Orders{% endblock %}
+{% block content %}
+<div class="filter-bar">
+  <a href="?status=all" class="filter-btn {% if status_filter=='all' %}active{% endif %}">All</a>
+  <a href="?status=pending" class="filter-btn {% if status_filter=='pending' %}active{% endif %}">⏳ Pending</a>
+  <a href="?status=preparing" class="filter-btn {% if status_filter=='preparing' %}active{% endif %}">👨‍🍳 Preparing</a>
+  <a href="?status=ready" class="filter-btn {% if status_filter=='ready' %}active{% endif %}">✅ Ready</a>
+  <a href="?status=delivered" class="filter-btn {% if status_filter=='delivered' %}active{% endif %}">🎉 Delivered</a>
+</div>
+<div class="admin-card">
+  <table class="admin-table">
+    <thead><tr><th>#ID</th><th>Customer</th><th>Phone</th><th>Type</th><th>Amount</th><th>Time</th><th>Status</th><th>Update</th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>#{{ order.id }}</td>
+        <td>{{ order.customer_name }}</td>
+        <td>{{ order.customer_phone }}</td>
+        <td>{{ order.order_type.replace('_',' ').title() }}</td>
+        <td>₹{{ order.total_amount|int }}</td>
+        <td>{{ order.created_at.strftime('%d %b, %I:%M%p') }}</td>
+        <td><span class="status-badge status-{{ order.status }}">{{ order.status.title() }}</span></td>
+        <td>
+          <select class="status-select" onchange="updateStatus({{ order.id }}, this.value)">
+            <option value="pending" {% if order.status=='pending' %}selected{% endif %}>Pending</option>
+            <option value="preparing" {% if order.status=='preparing' %}selected{% endif %}>Preparing</option>
+            <option value="ready" {% if order.status=='ready' %}selected{% endif %}>Ready</option>
+            <option value="delivered" {% if order.status=='delivered' %}selected{% endif %}>Delivered</option>
+          </select>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" style="text-align:center;padding:2rem">No orders found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

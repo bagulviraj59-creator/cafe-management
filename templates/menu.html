@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Menu – Brew & Bliss Café{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <h1>Our Menu</h1>
+  <p>Explore our handcrafted drinks, fresh food & sweet treats</p>
+</section>
+
+<section class="section">
+  <!-- Category Filter Tabs -->
+  <div class="category-tabs">
+    <button class="tab-btn active" onclick="filterCategory('all')">All Items</button>
+    {% for cat in categories %}
+    <button class="tab-btn" onclick="filterCategory('{{ cat }}')">{{ cat }}</button>
+    {% endfor %}
+  </div>
+
+  <!-- Menu Items -->
+  {% for cat in categories %}
+    {% if items[cat] %}
+    <div class="menu-section" id="cat-{{ cat }}">
+      <h2 class="cat-title">
+        {% if cat == 'Coffee' %}☕{% elif cat == 'Tea' %}🍵{% elif cat == 'Cold Drinks' %}🥤{% elif cat == 'Snacks' %}🍟{% elif cat == 'Desserts' %}🍰{% else %}🥞{% endif %}
+        {{ cat }}
+      </h2>
+      <div class="menu-grid">
+        {% for item in items[cat] %}
+        <div class="menu-item-card" data-category="{{ item.category }}">
+          <div class="item-img-wrap">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy">
+            {% if item.is_featured %}<span class="featured-badge">⭐ Popular</span>{% endif %}
+            {% if item.calories %}<span class="cal-badge">{{ item.calories }} cal</span>{% endif %}
+          </div>
+          <div class="item-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <div class="item-footer">
+              <span class="item-price">₹{{ item.price }}</span>
+              <div class="qty-control">
+                <button onclick="changeQty(this, -1)">−</button>
+                <span class="qty-val">1</span>
+                <button onclick="changeQty(this, 1)">+</button>
+              </div>
+              <button class="btn-add-menu" onclick="addToCartFromMenu(this, {{ item.id }}, '{{ item.name }}', {{ item.price }})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function filterCategory(cat) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  if (cat === 'all') {
+    document.querySelectorAll('.menu-section').forEach(s => s.style.display = '');
+  } else {
+    document.querySelectorAll('.menu-section').forEach(s => {
+      s.style.display = s.id === 'cat-' + cat ? '' : 'none';
+    });
+  }
+}
+
+function changeQty(btn, delta) {
+  const wrap = btn.parentElement;
+  const qtySpan = wrap.querySelector('.qty-val');
+  let qty = parseInt(qtySpan.textContent) + delta;
+  if (qty < 1) qty = 1;
+  if (qty > 10) qty = 10;
+  qtySpan.textContent = qty;
+}
+
+function addToCartFromMenu(btn, id, name, price) {
+  const wrap = btn.parentElement;
+  const qty = parseInt(wrap.querySelector('.qty-val').textContent);
+  for (let i = 0; i < qty; i++) addToCart(id, name, price);
+  btn.textContent = '✓ Added!';
+  btn.style.background = 'var(--green)';
+  setTimeout(() => { btn.textContent = 'Add to Cart'; btn.style.background = ''; }, 1500);
+}
+</script>
+{% endblock %}

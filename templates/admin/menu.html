@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+{% block title %}Menu – Admin{% endblock %}
+{% block page_title %}🍽️ Menu Management{% endblock %}
+{% block content %}
+<div style="margin-bottom:1.5rem">
+  <a href="{{ url_for('admin_add_item') }}" class="admin-btn-primary">+ Add New Item</a>
+</div>
+<div class="admin-card">
+  <table class="admin-table">
+    <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Featured</th><th>Available</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td><img src="{{ item.image_url }}" alt="{{ item.name }}" style="width:50px;height:50px;object-fit:cover;border-radius:8px"></td>
+        <td><strong>{{ item.name }}</strong><br><small style="opacity:.6">{{ item.description[:40] }}...</small></td>
+        <td>{{ item.category }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{% if item.is_featured %}<span class="badge-yes">⭐ Yes</span>{% else %}<span class="badge-no">No</span>{% endif %}</td>
+        <td>{% if item.is_available %}<span class="badge-yes">✓ Yes</span>{% else %}<span class="badge-no">✗ No</span>{% endif %}</td>
+        <td>
+          <a href="{{ url_for('admin_edit_item', item_id=item.id) }}" class="action-btn edit">✏️ Edit</a>
+          <button onclick="deleteItem({{ item.id }})" class="action-btn delete">🗑️ Delete</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function deleteItem(id) {
+  if (!confirm('Delete this menu item?')) return;
+  fetch(`/admin/menu/delete/${id}`, {method:'POST'}).then(r => r.json()).then(d => {
+    if (d.success) location.reload();
+  });
+}
+</script>
+{% endblock %}

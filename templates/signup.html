@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign Up – Brew & Bliss{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <div class="auth-header"><span>🌟</span><h2>Join Brew & Bliss</h2><p>Create your café account</p></div>
+    <form method="POST" class="auth-form">
+      <div class="form-group"><label>Full Name</label><input name="name" type="text" class="form-input" placeholder="Your full name" required></div>
+      <div class="form-group"><label>Email</label><input name="email" type="email" class="form-input" placeholder="you@example.com" required></div>
+      <div class="form-group"><label>Phone</label><input name="phone" type="tel" class="form-input" placeholder="+91 98765 43210"></div>
+      <div class="form-group"><label>Password</label><input name="password" type="password" class="form-input" placeholder="Choose a strong password" required></div>
+      <button type="submit" class="btn-primary auth-submit">Create Account →</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</section>
+{% endblock %}

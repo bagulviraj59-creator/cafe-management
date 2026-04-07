@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} – Brew & Bliss{% endblock %}
+{% block content %}
+<section class="page-hero"><h1>Order #{{ order.id }}</h1><p>Track your order status in real-time</p></section>
+<section class="section">
+  <div class="order-status-wrap">
+    <div class="status-tracker">
+      <div class="status-step {% if order.status in ['pending','preparing','ready','delivered'] %}done{% endif %}">
+        <div class="step-icon">📋</div><span>Order Received</span>
+      </div>
+      <div class="status-line {% if order.status in ['preparing','ready','delivered'] %}active{% endif %}"></div>
+      <div class="status-step {% if order.status in ['preparing','ready','delivered'] %}done{% endif %}">
+        <div class="step-icon">👨‍🍳</div><span>Preparing</span>
+      </div>
+      <div class="status-line {% if order.status in ['ready','delivered'] %}active{% endif %}"></div>
+      <div class="status-step {% if order.status in ['ready','delivered'] %}done{% endif %}">
+        <div class="step-icon">✅</div><span>Ready</span>
+      </div>
+      <div class="status-line {% if order.status == 'delivered' %}active{% endif %}"></div>
+      <div class="status-step {% if order.status == 'delivered' %}done{% endif %}">
+        <div class="step-icon">🎉</div><span>Delivered</span>
+      </div>
+    </div>
+
+    <div class="order-details-card">
+      <div class="order-meta">
+        <div><strong>Customer:</strong> {{ order.customer_name }}</div>
+        <div><strong>Phone:</strong> {{ order.customer_phone }}</div>
+        <div><strong>Type:</strong> {{ order.order_type.replace('_',' ').title() }}</div>
+        <div><strong>Time:</strong> {{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
+      </div>
+      <hr>
+      <h4>Items Ordered</h4>
+      {% for item in items %}
+      <div class="order-item-row">
+        <span>{{ item.item_name }} × {{ item.quantity }}</span>
+        <span>₹{{ (item.price * item.quantity)|int }}</span>
+      </div>
+      {% endfor %}
+      <hr>
+      <div class="order-item-row"><strong>Total</strong><strong>₹{{ order.total_amount|int }}</strong></div>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem">
+      <a href="{{ url_for('menu') }}" class="btn-primary">Order More →</a>
+      <a href="{{ url_for('home') }}" class="btn-secondary" style="margin-left:1rem">Back to Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-refresh status every 15 seconds
+setTimeout(() => location.reload(), 15000);
+</script>
+{% endblock %}
