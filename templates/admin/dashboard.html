@@ -50,35 +50,5 @@
 
 {% block extra_js %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-<script>
-const categoryData = {{ category_sales|safe }};
-const labels = Object.keys(categoryData);
-const data = Object.values(categoryData);
-const colors = ['#c8853a','#4caf50','#2196f3','#ff5722','#9c27b0','#00bcd4'];
-
-new Chart(document.getElementById('salesChart'), {
-  type: 'doughnut',
-  data: {
-    labels, datasets: [{
-      data, backgroundColor: colors.slice(0, labels.length),
-      borderWidth: 2, borderColor: '#fff'
-    }]
-  },
-  options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
-});
-
-// Live order check
-let prevCount = {{ pending_orders }};
-setInterval(() => {
-  fetch('/api/orders/live').then(r => r.json()).then(orders => {
-    if (orders.length > prevCount) {
-      const alert = document.getElementById('liveAlert');
-      document.getElementById('liveAlertText').textContent = `New order #${orders[0].id} from ${orders[0].customer}!`;
-      alert.style.display = 'block';
-      setTimeout(() => alert.style.display = 'none', 5000);
-    }
-    prevCount = orders.length;
-  });
-}, 10000);
-</script>
+<script>window.PAGE_DATA = { categorySales: {{ category_sales|safe }}, pendingOrders: {{ pending_orders }} };</script>
 {% endblock %}

@@ -27,8 +27,8 @@
       <label class="checkbox-label"><input type="checkbox" name="is_available" {% if not item or item.is_available %}checked{% endif %}> ✅ Available</label>
     </div>
     <div class="form-actions">
-      <button type="submit" class="admin-btn-primary">{{ '💾 Update Item' if item else '➕ Add Item' }}</button>
-      <a href="{{ url_for('admin_menu') }}" class="admin-btn-secondary">Cancel</a>
+      <button type="submit" class="admin-btn admin-btn-primary">{{ '💾 Update Item' if item else '➕ Add Item' }}</button>
+      <a href="{{ url_for('admin_menu') }}" class="admin-btn admin-btn-secondary">Cancel</a>
     </div>
   </form>
 </div>

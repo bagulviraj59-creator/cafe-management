@@ -15,7 +15,7 @@
         <div id="checkoutItems">
           <div class="cart-empty-msg">
             <p>Your cart is empty!</p>
-            <a href="{{ url_for('menu') }}" class="btn-primary">Browse Menu</a>
+            <a href="{{ url_for('menu') }}" class="btn btn-primary">Browse Menu</a>
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@
         <hr>
         <div class="coupon-section">
           <input type="text" id="checkoutCoupon" placeholder="Have a coupon?" class="form-input">
-          <button onclick="applyCheckoutCoupon()" class="btn-coupon-full">Apply Code</button>
+          <button onclick="applyCheckoutCoupon()" class="btn btn-coupon-full">Apply Code</button>
           <div id="couponMsg" class="coupon-msg"></div>
         </div>
         <hr>
@@ -82,7 +82,7 @@
           </label>
         </div>
 
-        <button class="btn-place-order" id="placeOrderBtn" onclick="placeOrder()" style="display:none">
+        <button class="btn btn-place-order" id="placeOrderBtn" onclick="placeOrder()" style="display:none">
           🍽️ Place Order
         </button>
       </div>
@@ -97,134 +97,8 @@
     <h2>Order Placed!</h2>
     <p>Your order <strong id="orderIdDisplay"></strong> has been received.</p>
     <p>Estimated time: <strong>10-15 minutes</strong> ⏱️</p>
-    <a id="trackOrderLink" href="#" class="btn-primary">Track Your Order →</a>
-    <button onclick="window.location='{{ url_for('home') }}'" class="btn-secondary" style="margin-top:8px">Back to Home</button>
+    <a id="trackOrderLink" href="#" class="btn btn-primary">Track Your Order →</a>
+    <button onclick="window.location='{{ url_for('home') }}'" class="btn btn-secondary" style="margin-top:8px">Back to Home</button>
   </div>
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-let appliedDiscount = 0;
-
-function renderCheckout() {
-  const cart = getCart();
-  const itemsDiv = document.getElementById('checkoutItems');
-  const summaryDiv = document.getElementById('summaryItems');
-  const form = document.getElementById('customerForm');
-  const payOpts = document.getElementById('paymentOptions');
-  const placeBtn = document.getElementById('placeOrderBtn');
-
-  if (cart.length === 0) {
-    itemsDiv.innerHTML = '<div class="cart-empty-msg"><p>Your cart is empty!</p><a href="/menu" class="btn-primary">Browse Menu</a></div>';
-    summaryDiv.innerHTML = '';
-    form.style.display = 'none'; payOpts.style.display = 'none'; placeBtn.style.display = 'none';
-    return;
-  }
-
-  form.style.display = ''; payOpts.style.display = ''; placeBtn.style.display = '';
-
-  let subtotal = 0;
-  let itemsHtml = '';
-  let summaryHtml = '';
-
-  cart.forEach(item => {
-    subtotal += item.price * item.qty;
-    itemsHtml += `
-      <div class="checkout-item">
-        <div class="checkout-item-info">
-          <strong>${item.name}</strong>
-          <span>₹${item.price} each</span>
-        </div>
-        <div class="checkout-item-qty">
-          <button onclick="updateCartQty(${item.id}, -1)">−</button>
-          <span>${item.qty}</span>
-          <button onclick="updateCartQty(${item.id}, 1)">+</button>
-        </div>
-        <div class="checkout-item-total">₹${(item.price * item.qty).toFixed(0)}</div>
-        <button onclick="removeFromCart(${item.id})" class="remove-btn">🗑️</button>
-      </div>`;
-    summaryHtml += `<div class="summary-row"><span>${item.name} x${item.qty}</span><span>₹${(item.price * item.qty).toFixed(0)}</span></div>`;
-  });
-
-  itemsDiv.innerHTML = itemsHtml;
-  summaryDiv.innerHTML = summaryHtml;
-
-  const tax = subtotal * 0.05;
-  const total = subtotal - appliedDiscount + tax;
-
-  document.getElementById('sumSubtotal').textContent = '₹' + subtotal.toFixed(0);
-  document.getElementById('sumTax').textContent = '₹' + tax.toFixed(0);
-  document.getElementById('sumTotal').textContent = '₹' + total.toFixed(0);
-
-  if (appliedDiscount > 0) {
-    document.getElementById('sumDiscRow').style.display = '';
-    document.getElementById('sumDiscount').textContent = '-₹' + appliedDiscount.toFixed(0);
-  }
-}
-
-function updateCartQty(id, delta) {
-  let cart = getCart();
-  cart = cart.map(i => i.id === id ? {...i, qty: Math.max(1, i.qty + delta)} : i);
-  saveCart(cart); updateCartUI(); renderCheckout();
-}
-
-function removeFromCart(id) {
-  let cart = getCart().filter(i => i.id !== id);
-  saveCart(cart); updateCartUI(); renderCheckout();
-}
-
-function applyCheckoutCoupon() {
-  const code = document.getElementById('checkoutCoupon').value;
-  const cart = getCart();
-  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  fetch('/apply_coupon', {
-    method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({code, total: subtotal})
-  }).then(r => r.json()).then(d => {
-    const msg = document.getElementById('couponMsg');
-    if (d.success) {
-      appliedDiscount = d.discount;
-      msg.textContent = `✅ ${d.percent}% discount applied!`;
-      msg.className = 'coupon-msg success';
-    } else {
-      appliedDiscount = 0;
-      msg.textContent = '❌ ' + d.message;
-      msg.className = 'coupon-msg error';
-    }
-    renderCheckout();
-  });
-}
-
-function placeOrder() {
-  const name = document.getElementById('custName').value;
-  const phone = document.getElementById('custPhone').value;
-  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
-
-  const cart = getCart();
-  const btn = document.getElementById('placeOrderBtn');
-  btn.textContent = 'Placing Order...'; btn.disabled = true;
-
-  fetch('/place_order', {
-    method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      cart, name, email: document.getElementById('custEmail').value,
-      phone, order_type: document.getElementById('orderType').value,
-      coupon: document.getElementById('checkoutCoupon').value
-    })
-  }).then(r => r.json()).then(d => {
-    if (d.success) {
-      document.getElementById('orderIdDisplay').textContent = '#' + d.order_id;
-      document.getElementById('trackOrderLink').href = '/order_status/' + d.order_id;
-      document.getElementById('successModal').classList.add('open');
-      saveCart([]); updateCartUI();
-    } else {
-      alert('Failed to place order. Please try again.');
-      btn.textContent = '🍽️ Place Order'; btn.disabled = false;
-    }
-  });
-}
-
-renderCheckout();
-</script>
 {% endblock %}

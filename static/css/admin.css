@@ -1,3 +1,6 @@
+/* ========================================
+   ADMIN VARIABLES
+   ======================================== */
 :root {
   --admin-sidebar-w: 240px;
   --admin-accent: #c8853a;
@@ -13,10 +16,22 @@
   --red: #e53935;
 }
 
+/* ========================================
+   RESET & BASE
+   ======================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--admin-bg); color: var(--admin-text); }
 a { text-decoration: none; color: inherit; }
 
+/* ========================================
+   UTILITIES
+   ======================================== */
+.thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+.uppercase { text-transform: uppercase; }
+
+/* ========================================
+   LAYOUT
+   ======================================== */
 .admin-layout { display: flex; min-height: 100vh; }
 
 .admin-sidebar {
@@ -45,9 +60,8 @@ a { text-decoration: none; color: inherit; }
 .nav-item.logout:hover { background: rgba(229,57,53,.2); color: #ef9a9a; }
 .nav-item span { font-size: 1.15rem; }
 
-.admin-main {
-  margin-left: var(--admin-sidebar-w); flex: 1; display: flex; flex-direction: column;
-}
+.admin-main { margin-left: var(--admin-sidebar-w); flex: 1; display: flex; flex-direction: column; }
+
 .admin-topbar {
   background: var(--admin-surface); border-bottom: 1px solid var(--admin-border);
   padding: 1.25rem 2rem;
@@ -58,6 +72,9 @@ a { text-decoration: none; color: inherit; }
 .admin-user { font-size: .9rem; color: var(--admin-text2); font-weight: 500; }
 .admin-content { padding: 2rem; flex: 1; }
 
+/* ========================================
+   FLASH MESSAGES
+   ======================================== */
 .admin-flash {
   margin: 0 2rem; margin-top: 1rem; padding: .85rem 1.25rem;
   border-radius: 10px; font-weight: 500; font-size: .9rem;
@@ -66,6 +83,9 @@ a { text-decoration: none; color: inherit; }
 .flash-error   { background: #ffebee; color: #c62828; }
 .flash-info    { background: #e3f2fd; color: #1565c0; }
 
+/* ========================================
+   STATS GRID
+   ======================================== */
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
 .stat-card {
   background: var(--admin-surface); border-radius: 16px;
@@ -78,24 +98,29 @@ a { text-decoration: none; color: inherit; }
   width: 56px; height: 56px; border-radius: 14px;
   display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;
 }
-.stat-card.blue .stat-icon  { background: #e3f2fd; }
-.stat-card.orange .stat-icon{ background: #fff3e0; }
-.stat-card.green .stat-icon { background: #e8f5e9; }
-.stat-card.purple .stat-icon{ background: #f3e5f5; }
+.stat-card.blue .stat-icon   { background: #e3f2fd; }
+.stat-card.orange .stat-icon { background: #fff3e0; }
+.stat-card.green .stat-icon  { background: #e8f5e9; }
+.stat-card.purple .stat-icon { background: #f3e5f5; }
 .stat-val { font-size: 1.75rem; font-weight: 700; line-height: 1; }
 .stat-label { font-size: .82rem; color: var(--admin-text2); margin-top: .25rem; }
 
 .dashboard-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
 
+/* ========================================
+   ADMIN CARD
+   ======================================== */
 .admin-card {
   background: var(--admin-surface); border-radius: 16px;
-  border: 1px solid var(--admin-border); overflow: hidden;
-  padding: 1.5rem;
+  border: 1px solid var(--admin-border); overflow: hidden; padding: 1.5rem;
 }
 .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
 .card-header h3 { font-size: 1.05rem; font-weight: 700; }
 .view-all { font-size: .85rem; color: var(--admin-accent); font-weight: 600; }
 
+/* ========================================
+   ADMIN TABLE
+   ======================================== */
 .admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .admin-table thead { background: var(--admin-bg); }
 .admin-table th { padding: .85rem 1rem; text-align: left; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--admin-text2); white-space: nowrap; }
@@ -103,10 +128,10 @@ a { text-decoration: none; color: inherit; }
 .admin-table tr:last-child td { border-bottom: none; }
 .admin-table tr:hover td { background: var(--admin-bg); }
 
-.status-badge {
-  padding: .3rem .85rem; border-radius: 50px;
-  font-size: .78rem; font-weight: 700; text-transform: capitalize;
-}
+/* ========================================
+   STATUS BADGES
+   ======================================== */
+.status-badge { padding: .3rem .85rem; border-radius: 50px; font-size: .78rem; font-weight: 700; text-transform: capitalize; }
 .status-pending   { background: #fff3e0; color: #e65100; }
 .status-preparing { background: #e3f2fd; color: #0d47a1; }
 .status-ready     { background: #e8f5e9; color: #1b5e20; }
@@ -122,17 +147,22 @@ a { text-decoration: none; color: inherit; }
 }
 .status-select:focus { border-color: var(--admin-accent); }
 
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
 .action-btn {
   padding: .35rem .85rem; border-radius: 8px;
   font-size: .82rem; font-weight: 600; cursor: pointer;
-  font-family: inherit; transition: all .2s ease; margin-right: .35rem;
-  border: none;
+  font-family: inherit; transition: all .2s ease; margin-right: .35rem; border: none;
 }
 .action-btn.edit   { background: #e3f2fd; color: var(--blue); }
 .action-btn.edit:hover  { background: var(--blue); color: white; }
 .action-btn.delete { background: #ffebee; color: var(--red); }
-.action-btn.delete:hover{ background: var(--red); color: white; }
+.action-btn.delete:hover { background: var(--red); color: white; }
 
+/* ========================================
+   FILTER BAR
+   ======================================== */
 .filter-bar { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
 .filter-btn {
   padding: .55rem 1.25rem; border-radius: 10px;
@@ -143,6 +173,24 @@ a { text-decoration: none; color: inherit; }
 .filter-btn:hover { border-color: var(--admin-accent); color: var(--admin-accent); }
 .filter-btn.active { background: var(--admin-accent); color: white; border-color: var(--admin-accent); }
 
+/* ========================================
+   SHARED: ADMIN BUTTONS  (.admin-btn base + variants)
+   ======================================== */
+.admin-btn {
+  padding: .75rem 1.75rem; border-radius: 10px;
+  font-weight: 600; font-size: .95rem; cursor: pointer;
+  border: none; font-family: inherit; transition: all .2s ease;
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.admin-btn-primary { background: var(--admin-accent); color: white; font-weight: 700; }
+.admin-btn-primary:hover { background: #a06828; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,133,58,.35); }
+
+.admin-btn-secondary { background: var(--admin-bg); color: var(--admin-text); border: 1px solid var(--admin-border); }
+.admin-btn-secondary:hover { border-color: var(--admin-accent); color: var(--admin-accent); }
+
+/* ========================================
+   ADMIN FORMS
+   ======================================== */
 .admin-form { display: flex; flex-direction: column; gap: 1rem; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .form-group { display: flex; flex-direction: column; gap: .4rem; }
@@ -161,24 +209,9 @@ textarea.admin-input { resize: vertical; }
 
 .form-actions { display: flex; gap: 1rem; margin-top: .5rem; }
 
-.admin-btn-primary {
-  padding: .75rem 1.75rem; border-radius: 10px;
-  background: var(--admin-accent); color: white;
-  font-weight: 700; font-size: .95rem; cursor: pointer;
-  border: none; font-family: inherit; transition: all .2s ease;
-  display: inline-flex; align-items: center; gap: .5rem;
-}
-.admin-btn-primary:hover { background: #a06828; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,133,58,.35); }
-
-.admin-btn-secondary {
-  padding: .75rem 1.75rem; border-radius: 10px;
-  background: var(--admin-bg); color: var(--admin-text);
-  font-weight: 600; font-size: .95rem; cursor: pointer;
-  border: 1px solid var(--admin-border); font-family: inherit; transition: all .2s ease;
-  display: inline-flex; align-items: center;
-}
-.admin-btn-secondary:hover { border-color: var(--admin-accent); color: var(--admin-accent); }
-
+/* ========================================
+   LIVE ALERT
+   ======================================== */
 .live-alert {
   position: fixed; top: 1rem; right: 1rem;
   background: #e8f5e9; border: 1px solid #a5d6a7; color: #2e7d32;
@@ -188,6 +221,9 @@ textarea.admin-input { resize: vertical; }
 }
 @keyframes alertIn { from { transform: translateX(120%); } to { transform: translateX(0); } }
 
+/* ========================================
+   ADMIN LOGIN
+   ======================================== */
 .admin-login-page {
   background: #12100d; min-height: 100vh;
   display: flex; align-items: center; justify-content: center; padding: 2rem;
@@ -201,6 +237,9 @@ textarea.admin-input { resize: vertical; }
 .login-logo h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: .25rem; }
 .login-logo p { color: var(--admin-text2); font-size: .9rem; }
 
+/* ========================================
+   RESPONSIVE
+   ======================================== */
 @media (max-width: 1024px) {
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .dashboard-grid { grid-template-columns: 1fr; }

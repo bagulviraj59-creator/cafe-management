@@ -30,24 +30,17 @@
       </button>
       {% if session.get('user_id') %}
         <span class="nav-user">👤 {{ session.user_name }}</span>
-        <a href="{{ url_for('logout') }}" class="btn-nav">Logout</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-nav">Logout</a>
       {% else %}
-        <a href="{{ url_for('login') }}" class="btn-nav">Login</a>
+        <a href="{{ url_for('login') }}" class="btn btn-nav">Login</a>
       {% endif %}
       <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
     </div>
   </div>
 </nav>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-  {% if messages %}
-    <div class="flash-container">
-      {% for cat, msg in messages %}
-        <div class="flash flash-{{ cat }}">{{ msg }} <button onclick="this.parentElement.remove()">×</button></div>
-      {% endfor %}
-    </div>
-  {% endif %}
-{% endwith %}
+{% from 'macros.html' import flash_messages %}
+{{ flash_messages() }}
 
 <main>{% block content %}{% endblock %}</main>
 
@@ -66,7 +59,7 @@
   <div class="cart-footer" id="cartFooter" style="display:none">
     <div class="coupon-row">
       <input type="text" id="couponInput" placeholder="Coupon code" class="coupon-input">
-      <button onclick="applyCoupon()" class="btn-coupon">Apply</button>
+      <button onclick="applyCoupon()" class="btn btn-coupon">Apply</button>
     </div>
     <div class="cart-totals">
       <div class="total-row"><span>Subtotal</span><span id="subtotalAmt">₹0</span></div>
@@ -75,7 +68,7 @@
       </div>
       <div class="total-row total-final"><span>Total</span><span id="totalAmt">₹0</span></div>
     </div>
-    <a href="{{ url_for('cart') }}" class="btn-checkout">Proceed to Checkout →</a>
+    <a href="{{ url_for('cart') }}" class="btn btn-checkout">Proceed to Checkout →</a>
   </div>
 </div>
 

@@ -1,0 +1,34 @@
+{# ========================================
+   SHARED JINJA2 MACROS
+   ======================================== #}
+
+{# Flash messages — used by base.html and admin/base.html #}
+{% macro flash_messages() %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for cat, msg in messages %}
+        <div class="flash flash-{{ cat }}">{{ msg }} <button onclick="this.parentElement.remove()">×</button></div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+{% endmacro %}
+
+{# Menu card — used on home page (featured) #}
+{% macro menu_card(item) %}
+<div class="menu-card" data-id="{{ item.id }}" data-name="{{ item.name }}" data-price="{{ item.price }}">
+  <div class="card-img-wrap">
+    <img src="{{ item.image_url }}" alt="{{ item.name }}" class="card-img" loading="lazy">
+    <span class="card-category">{{ item.category }}</span>
+  </div>
+  <div class="card-body">
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.description }}</p>
+    <div class="card-footer">
+      <span class="card-price">₹{{ item.price }}</span>
+      <button class="btn btn-add" onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }})">+ Add</button>
+    </div>
+  </div>
+</div>
+{% endmacro %}
