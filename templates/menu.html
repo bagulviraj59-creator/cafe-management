@@ -8,7 +8,6 @@
 </section>
 
 <section class="section">
-  <!-- Category Filter Tabs -->
   <div class="category-tabs">
     <button class="tab-btn active" onclick="filterCategory('all')">All Items</button>
     {% for cat in categories %}
@@ -16,7 +15,6 @@
     {% endfor %}
   </div>
 
-  <!-- Menu Items -->
   {% for cat in categories %}
     {% if items[cat] %}
     <div class="menu-section" id="cat-{{ cat }}">

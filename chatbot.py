@@ -1,11 +1,6 @@
-"""
-Rule-based AI Chatbot for Café Recommendations
-Understands mood, taste, budget, and dietary preferences
-"""
 
 import random
 
-# Keyword mappings
 MOOD_MAP = {
     'tired': ['caffeine', 'energy', 'strong'],
     'stressed': ['stress-relief', 'calm', 'light'],
@@ -50,9 +45,7 @@ BUDGET_KEYWORDS = ['cheap', 'budget', 'affordable', 'less than', 'under', 'low p
 EXPENSIVE_KEYWORDS = ['best', 'premium', 'special', 'luxury', 'expensive', 'top']
 
 def extract_budget(message):
-    """Extract budget from message if mentioned"""
     import re
-    # Match patterns like "under 100", "less than 150", "budget 80"
     patterns = [
         r'under (\d+)',
         r'less than (\d+)',
@@ -69,7 +62,6 @@ def extract_budget(message):
     return None
 
 def find_matching_items(tags_wanted, items, budget=None, max_results=3):
-    """Score and rank menu items by tag overlap"""
     scored = []
     for item in items:
         item_tags = [t.strip().lower() for t in (item.get('tags') or '').split(',')]
@@ -102,11 +94,9 @@ def get_recommendation(message, items):
     """Main chatbot function - returns a response string"""
     msg = message.lower().strip()
     
-    # --- Greeting ---
     if any(w in msg for w in ['hi', 'hello', 'hey', 'hola', 'greetings', 'good morning', 'good evening']):
         return random.choice(GREETINGS)
     
-    # --- Help ---
     if any(w in msg for w in ['help', 'what can you do', 'how does this work']):
         return ("I can help you find the perfect café item! 🎯\n\n"
                 "Try asking me:\n"
@@ -117,29 +107,24 @@ def get_recommendation(message, items):
                 "• 'Something cold' → refreshing drinks\n\n"
                 "What are you craving today? 😊")
     
-    # --- Thank you ---
     if any(w in msg for w in ['thank', 'thanks', 'great', 'perfect', 'awesome']):
         return "You're welcome! 😊 Enjoy your order at Brew & Bliss! Don't forget to try our daily specials. Is there anything else I can help you with? ☕"
     
-    # --- Collect wanted tags ---
     wanted_tags = []
     
-    # Check mood
+    
     for mood_word, tags in MOOD_MAP.items():
         if mood_word in msg:
             wanted_tags.extend(tags)
     
-    # Check taste preferences
     for taste_word, tags in TASTE_MAP.items():
         if taste_word in msg:
             wanted_tags.extend(tags)
     
-    # Check dietary preferences
     for diet_word, tags in DIET_MAP.items():
         if diet_word in msg:
             wanted_tags.extend(tags)
     
-    # Direct category requests
     if 'coffee' in msg:
         category_items = [i for i in items if i['category'] == 'Coffee']
         budget = extract_budget(msg)
@@ -164,10 +149,8 @@ def get_recommendation(message, items):
     if any(w in msg for w in ['eat', 'food', 'snack', 'munch']):
         wanted_tags.extend(['savory', 'filling', 'snack'])
     
-    # Extract budget
     budget = extract_budget(msg)
     
-    # Cheap/budget keywords
     if any(w in msg for w in BUDGET_KEYWORDS):
         budget = budget or 100
         if not wanted_tags:
@@ -176,7 +159,6 @@ def get_recommendation(message, items):
                 picks = random.sample(affordable, min(3, len(affordable)))
                 return format_recommendation(picks, f"Here are some great options under ₹{budget}: 💰")
     
-    # --- Find matches ---
     if wanted_tags:
         matched = find_matching_items(list(set(wanted_tags)), items, budget)
         if matched:
@@ -191,7 +173,6 @@ def get_recommendation(message, items):
                 response += f"\n_All options are within your ₹{budget} budget!_"
             return response
     
-    # --- Fallback: suggest featured items ---
     featured = [i for i in items if i.get('category') in ['Coffee', 'Cold Drinks', 'Desserts']]
     if featured:
         picks = random.sample(featured, min(3, len(featured)))

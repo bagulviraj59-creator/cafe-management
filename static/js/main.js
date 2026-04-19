@@ -1,4 +1,3 @@
-// ===== CART SYSTEM =====
 function getCart() {
   try { return JSON.parse(localStorage.getItem('cafe_cart') || '[]'); } catch { return []; }
 }
@@ -116,7 +115,6 @@ function applyCoupon() {
   });
 }
 
-// ===== CHATBOT =====
 function toggleChatbot() {
   document.getElementById('chatbotWindow').classList.toggle('open');
 }
@@ -157,7 +155,6 @@ function appendMessage(text, type, extraClass = '') {
   messages.scrollTop = messages.scrollHeight;
 }
 
-// ===== THEME =====
 function toggleTheme() {
   const html = document.documentElement;
   const current = html.getAttribute('data-theme');
@@ -174,19 +171,16 @@ function loadTheme() {
   if (btn) btn.textContent = saved === 'dark' ? '☀️' : '🌙';
 }
 
-// ===== NAVBAR SCROLL =====
 function handleNavScroll() {
   const nav = document.getElementById('navbar');
   if (!nav) return;
   nav.style.boxShadow = window.scrollY > 50 ? '0 4px 24px rgba(0,0,0,.12)' : 'none';
 }
 
-// ===== MOBILE MENU =====
 function toggleMenu() {
   document.getElementById('navLinks').classList.toggle('open');
 }
 
-// ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
   loadTheme();
   updateCartUI();

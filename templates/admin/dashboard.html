@@ -3,7 +3,6 @@
 {% block page_title %}📊 Dashboard{% endblock %}
 {% block content %}
 
-<!-- Stats Cards -->
 <div class="stats-grid">
   <div class="stat-card blue"><div class="stat-icon">📋</div><div><div class="stat-val">{{ total_orders }}</div><div class="stat-label">Total Orders</div></div></div>
   <div class="stat-card orange"><div class="stat-icon">⏳</div><div><div class="stat-val">{{ pending_orders }}</div><div class="stat-label">Pending Orders</div></div></div>
@@ -12,7 +11,6 @@
 </div>
 
 <div class="dashboard-grid">
-  <!-- Recent Orders -->
   <div class="admin-card">
     <div class="card-header"><h3>Recent Orders</h3><a href="{{ url_for('admin_orders') }}" class="view-all">View All →</a></div>
     <table class="admin-table">
@@ -39,14 +37,12 @@
     </table>
   </div>
 
-  <!-- Sales Chart -->
   <div class="admin-card">
     <div class="card-header"><h3>Sales by Category</h3></div>
     <canvas id="salesChart" height="220"></canvas>
   </div>
 </div>
 
-<!-- Live Order Alert -->
 <div class="live-alert" id="liveAlert" style="display:none">
   🔔 <strong id="liveAlertText">New order received!</strong>
 </div>

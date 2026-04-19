@@ -1,4 +1,3 @@
-// Admin Panel JS
 
 function updateStatus(orderId, status) {
   fetch('/admin/update_order_status', {
@@ -7,7 +6,6 @@ function updateStatus(orderId, status) {
     body: JSON.stringify({ order_id: orderId, status })
   }).then(r => r.json()).then(d => {
     if (d.success) {
-      // Flash a quick success note
       showAdminToast(`Order #${orderId} → ${status}`);
     }
   });

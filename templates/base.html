@@ -11,7 +11,6 @@
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="nav-container">
     <a href="{{ url_for('home') }}" class="nav-logo">
@@ -40,7 +39,6 @@
   </div>
 </nav>
 
-<!-- FLASH MESSAGES -->
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}
     <div class="flash-container">
@@ -51,10 +49,8 @@
   {% endif %}
 {% endwith %}
 
-<!-- MAIN CONTENT -->
 <main>{% block content %}{% endblock %}</main>
 
-<!-- CART SIDEBAR -->
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 <div class="cart-sidebar" id="cartSidebar">
   <div class="cart-header">
@@ -83,7 +79,6 @@
   </div>
 </div>
 
-<!-- AI CHATBOT -->
 <div class="chatbot-fab" onclick="toggleChatbot()" title="AI Food Assistant">
   <span class="fab-icon">🤖</span>
 </div>
@@ -115,7 +110,6 @@
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-brand">
@@ -142,11 +136,11 @@
       <h4>Contact</h4>
       <p>📍 123 MG Road, Ahmedabad</p>
       <p>📞 +91 98765 43210</p>
-      <p>✉️ hello@brewbliss.in</p>
+      <p>✉️ brewbliss@gmail.com</p>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2024 Brew & Bliss Café. Made with ❤️ for coffee lovers.</p>
+    <p>© 2026 Brew & Bliss Café. Made with ❤️ for coffee lovers.</p>
   </div>
 </footer>
 
